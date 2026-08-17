@@ -1,0 +1,43 @@
+# =============================================
+# Git ignore - 安全与构建产物
+# =============================================
+
+# 令牌 / 密钥（绝不提交）
+.secrets/
+*.token
+*.key
+*.pem
+.env
+.env.*
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+
+# PyInstaller 打包产物（不直接传仓库）
+pyinstaller_build/
+build/
+dist/
+*.spec
+
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 测试产物
+htmlcov/
+.coverage
+.pytest_cache/

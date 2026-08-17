@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下拉框演示 - UI自动化练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .form-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .result-box {
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .result-box p {
+            color: #2e7d32;
+            margin: 5px 0;
+        }
+        
+        .back-link {
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .test-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            max-width: 300px;
+        }
+        
+        .test-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .test-info code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h3>📝 元素定位提示</h3>
+        <p>单选下拉框: <code>id="single-select"</code></p>
+        <p>多选下拉框: <code>id="multi-select"</code></p>
+        <p>结果框: <code>id="result-box"</code></p>
+    </div>
+    
+    <div class="container">
+        <h1>📋 下拉框操作演示</h1>
+        <p class="subtitle">练习处理单选和多选下拉框</p>
+        
+        <div class="form-section">
+            <h3>1️⃣ 单选下拉框</h3>
+            <label for="single-select">选择一个选项：</label>
+            <select id="single-select" onchange="showSingleResult()">
+                <option value="">-- 请选择 --</option>
+                <option value="apple">苹果</option>
+                <option value="banana">香蕉</option>
+                <option value="orange">橙子</option>
+                <option value="grape">葡萄</option>
+                <option value="mango">芒果</option>
+            </select>
+        </div>
+        
+        <div class="form-section">
+            <h3>2️⃣ 多选下拉框（按住 Ctrl 多选）</h3>
+            <label for="multi-select">选择多个选项：</label>
+            <select id="multi-select" multiple size="5" onchange="showMultiResult()">
+                <option value="red">红色</option>
+                <option value="blue">蓝色</option>
+                <option value="green">绿色</option>
+                <option value="yellow">黄色</option>
+                <option value="purple">紫色</option>
+            </select>
+        </div>
+        
+        <div class="result-box" id="result-box">
+            <p>请选择下拉框中的选项...</p>
+        </div>
+        
+        <div class="back-link">
+            <a href="/" id="back-home">← 返回首页</a>
+        </div>
+    </div>
+    
+    <script>
+        function showSingleResult() {
+            const select = document.getElementById('single-select');
+            const value = select.value;
+            const text = select.options[select.selectedIndex].text;
+            const resultBox = document.getElementById('result-box');
+            
+            if (value) {
+                resultBox.innerHTML = '<p>✅ 单选结果：<strong>' + text + '</strong> (值: ' + value + ')</p>';
+            } else {
+                resultBox.innerHTML = '<p>请选择一个选项...</p>';
+            }
+        }
+        
+        function showMultiResult() {
+            const select = document.getElementById('multi-select');
+            const selected = Array.from(select.selectedOptions).map(opt => opt.text).join(', ');
+            const resultBox = document.getElementById('result-box');
+            
+            if (selected) {
+                resultBox.innerHTML = '<p>✅ 多选结果：<strong>' + selected + '</strong></p>';
+            } else {
+                resultBox.innerHTML = '<p>请选择至少一个选项...</p>';
+            }
+        }
+    </script>
+</body>
+</html>

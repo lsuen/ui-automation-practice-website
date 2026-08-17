@@ -60,6 +60,10 @@ their own browser workflows.
 - Google Chrome (or any Chromium-based browser)
 - A WebDriver library of your choice: Selenium, Playwright, etc.
 
+> Windows users who do not want to install Python or run commands: download
+> `UITestWebsite-win64.zip` from the [Releases](https://github.com/lsuen/ui-automation-practice-website/releases)
+> page, unzip it, and double-click `UITestWebsite.exe`.
+
 ### 1. Install dependencies
 
 ```bash
@@ -286,6 +290,8 @@ python launcher.py            # 图形化启动器
 ```
 
 浏览器访问 http://127.0.0.1:5000 即可。没有构建、没有配置文件、不用截图。
+
+不想装 Python、不想敲命令？直接在 [Releases](https://github.com/lsuen/ui-automation-practice-website/releases) 页面下载 `UITestWebsite-win64.zip`，解压后双击 `UITestWebsite.exe` 就能用。
 
 可选：在 hosts 文件中加入 `127.0.0.1 www.sun.com`，即可用
 `http://www.sun.com` 访问，写出更接近真实项目的 URL 和定位方式。图形启动器
